@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090611">
+<title>REALKID — 10 CÂU ĐỐ MẸO</title>
+<style>
+:root{--bg:#090611;--panel:#151022;--line:#392650;--purple:#a855f7;--pink:#e879f9;--muted:#aaa0b8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:18px;background:radial-gradient(circle at 15% 5%,#2a1640 0,transparent 40%),radial-gradient(circle at 90% 95%,#25103a 0,transparent 35%),var(--bg);color:#f7f2ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center}
+.card{width:min(100%,520px);background:linear-gradient(145deg,#1c152b,#100c19);border:1px solid var(--line);border-radius:24px;padding:23px;box-shadow:0 22px 70px #0009}
+.brand{text-align:center;color:#d7b0ff;font-size:11px;font-weight:900;letter-spacing:3px}
+h1{text-align:center;font-size:25px;margin:9px 0 4px}
+.sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 20px}
+.meta{display:flex;justify-content:space-between;color:#c9bdd8;font-size:12px}
+.track{height:8px;background:#30243d;border-radius:20px;margin:9px 0 18px;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--pink));transition:width .2s}
+.pill{display:inline-block;border:1px solid #68438a;color:#e4caff;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:800}
+.question{font-size:19px;line-height:1.5;font-weight:750;min-height:100px;margin:16px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:13px;padding:14px;color:white;background:linear-gradient(100deg,#9333ea,#c026d3);font-weight:850;font-size:14px;cursor:pointer}
+.choices button{background:#241a33;border:1px solid #60417b}
+.choices button:active,button:active{transform:scale(.99)}
+#feedback{min-height:25px;text-align:center;margin-top:14px;font-size:13px;color:#f7b6ca}
+.note{text-align:center;color:#857d96;font-size:11px;line-height:1.5;margin-top:15px}
+#result{display:none}
+.key,.script{white-space:pre-wrap;overflow-wrap:anywhere;background:#0a0810;border:1px solid #5c3c79;border-radius:12px;padding:14px;margin:10px 0;color:#e8caff;font-family:ui-monospace,monospace;font-size:13px}
+.script{color:#ddd3e9}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.actions button{font-size:12px}
+.secondary{background:#30233f}
+.warning{font-size:12px;line-height:1.5;color:#c4b8d0}
+@media(max-width:390px){.card{padding:18px}.question{font-size:17px}}
+</style>
+</head>
+<body>
+<main class="card">
+<section id="quiz">
+ <div class="brand">TÍN • KEY SECURITY</div>
+ <h1>🔐 REALKID CHALLENGE</h1>
+ <p class="sub">Trả lời đúng đủ 10 câu đố mẹo để hiện key và script.</p>
+ <div class="meta"><span id="counter">CÂU 1 / 10</span><span id="score">ĐÚNG: 0</span></div>
+ <div class="track"><div id="bar"></div></div>
+ <span class="pill">🧠 CHỌN CÓ HOẶC KHÔNG</span>
+ <div class="question" id="question"></div>
+ <div class="choices">
+  <button type="button" data-answer="Có">CÓ</button>
+  <button type="button" data-answer="Không">KHÔNG</button>
+ </div>
+ <div id="feedback" aria-live="polite"></div>
+ <div class="meta"><span id="attempts">LỖI: 0/2</span><span>SAI 2 LẦN = KHÓA</span></div>
+ <div class="note">Bạn chỉ có tối đa 2 lần trả lời sai trong toàn bộ thử thách. Sai lần thứ hai sẽ khóa nhiệm vụ.</div>
+</section>
+<section id="locked" style="display:none;text-align:center"><div class="brand">ACCESS DENIED</div><h1>⛔ NHIỆM VỤ ĐÃ BỊ KHÓA</h1><p class="sub">Bạn đã trả lời sai 2 lần. Không thể tiếp tục thử thách này.</p><div class="key">CHALLENGE LOCKED</div><p class="note">Tải lại trang sẽ bắt đầu lại vì đây là bản HTML chạy trên thiết bị.</p></section>
+<section id="result">
+ <div class="brand">ACCESS GRANTED</div>
+ <h1>🎉 ĐÃ MỞ KHÓA!</h1>
+ <p class="sub">Bạn đã vượt qua cả 10 câu hỏi.</p>
+ <b>KEY</b>
+ <div class="key" id="key">REALKIDFREE</div>
+ <button style="width:100%;margin-bottom:14px" id="copyKey">SAO CHÉP KEY</button>
+ <b>ROBLOX SCRIPT</b>
+ <pre class="script" id="script">loadstring(game:HttpGet("https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua"))()</pre>
+ <div class="actions">
+  <button id="copyScript">SAO CHÉP SCRIPT</button>
+  <button class="secondary" id="again">LÀM LẠI</button>
+ </div>
+ <p class="warning">Lưu ý: Đây là trang HTML chạy ở phía người dùng; key được giấu trước khi giải nhưng không được bảo vệ an toàn như hệ thống xác thực trên máy chủ. Script bên ngoài có thể thay đổi nội dung; chỉ chạy mã từ nguồn bạn tin cậy.</p>
+ <div id="copyStatus" class="note" aria-live="polite"></div>
+</section>
+</main>
+<script>
+const questions = [
+ {q:"Một người đi dưới mưa rất to, không ô, không đội nón, nhưng tóc không ướt. Có phải người đó bị hói không?",a:"Có"},
+ {q:"Càng đào đất thì cái hố càng lớn. Có đúng không?",a:"Có"},
+ {q:"Có 3 quả táo, bạn lấy đi 2 quả. Bạn có 2 quả táo không?",a:"Có"},
+ {q:"Một năm có 12 tháng. Có phải cả 12 tháng đều có ít nhất 28 ngày không?",a:"Có"},
+ {q:"Cái chai có cổ nhưng không có đầu. Có đúng không?",a:"Có"},
+ {q:"Bố của Lan có 5 người con: Na, Ni, Nu, Ne. Người con thứ năm có phải tên Lan không?",a:"Có"},
+ {q:"Máy bay rơi ở biên giới hai nước. Có phải chôn những người sống sót không?",a:"Không"},
+ {q:"Tương lai ở phía trước bạn. Bạn có thể nhìn thấy tương lai ngay bây giờ không?",a:"Không"},
+ {q:"Trong bể có 10 con cá, 2 con chết. Có phải trong bể vẫn còn 10 con cá không?",a:"Có"},
+ {q:"Một gia đình có 4 người con trai, mỗi người con trai đều có cùng một chị gái. Có phải gia đình đó có 5 người con không?",a:"Không"}
+];
+let index=0, score=0, wrongAttempts=0, locked=false;
+const $=id=>document.getElementById(id);
+function render(){
+ $("counter").textContent=`CÂU ${index+1} / 10`;
+ $("score").textContent=`ĐÚNG: ${score}`;
+ $("bar").style.width=`${score*10}%`;
+ $("question").textContent=questions[index].q;
+ $("feedback").textContent="";
+ $("attempts").textContent=`LỖI: ${wrongAttempts}/2`;
+}
+document.querySelectorAll(".choices button").forEach(btn=>btn.addEventListener("click",()=>{
+ const chosen=btn.dataset.answer;
+ if(locked) return;
+ if(chosen!==questions[index].a){
+  wrongAttempts++;
+  $("attempts").textContent=`LỖI: ${wrongAttempts}/2`;
+  if(wrongAttempts>=2){
+   locked=true;
+   $("quiz").style.display="none";
+   $("locked").style.display="block";
+  }else{
+   $("feedback").textContent="❌ Sai rồi! Bạn chỉ còn 1 lần trả lời sai.";
+  }
+  return;
+ }
+ score++; index++;
+ if(index===questions.length){
+  $("bar").style.width="100%";$("score").textContent="ĐÚNG: 10";
+  $("quiz").style.display="none";$("result").style.display="block";
+ }else{render();$("feedback").textContent="✅ Chính xác! Sang câu tiếp theo.";}
+}));
+async function copyText(text){
+ try{await navigator.clipboard.writeText(text);$("copyStatus").textContent="Đã sao chép!";}
+ catch(e){$("copyStatus").textContent="Không sao chép tự động được. Hãy chọn và sao chép nội dung thủ công.";}
+}
+$("copyKey").addEventListener("click",()=>copyText("REALKIDFREE"));
+$("copyScript").addEventListener("click",()=>copyText($("script").textContent));
+$("again").addEventListener("click",()=>{index=0;score=0;wrongAttempts=0;locked=false;$("result").style.display="none";$("locked").style.display="none";$("quiz").style.display="block";render();});
+render();
+</script>
+</body>
+</html>
